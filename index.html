@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom animation for smooth message appearance */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-100 via-purple-100 to-pink-100 min-h-screen flex items-center justify-center p-4 text-gray-800">
+
+    <div class="max-w-md w-full bg-white/80 backdrop-blur-md shadow-2xl rounded-3xl p-8 border border-white/40 text-center">
+        
+        <!-- Header -->
+        <div class="mb-8">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-indigo-500 text-white rounded-full mb-4 shadow-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                </svg>
+            </div>
+            <h1 class="text-3xl font-extrabold text-gray-900 tracking-tight">Prompt Generator</h1>
+            <p class="text-gray-500 mt-2 text-sm">Click the button below to receive a random prompt.</p>
+        </div>
+
+        <!-- Message Display Area -->
+        <div class="bg-gray-50 min-h-[120px] rounded-2xl p-6 mb-8 border border-gray-100 flex items-center justify-center shadow-inner relative overflow-hidden">
+            <!-- Decorative quotes -->
+            <span class="absolute top-2 left-3 text-4xl text-gray-200 font-serif">"</span>
+            <span class="absolute bottom-[-10px] right-3 text-4xl text-gray-200 font-serif">"</span>
+            
+            <p id="messageDisplay" class="text-base font-medium text-indigo-900 z-10 leading-relaxed transition-all duration-300 text-left w-full mt-2">
+                Waiting for a prompt...
+            </p>
+        </div>
+
+        <!-- Generate Button -->
+        <button 
+            onclick="generateRandomMessage()" 
+            class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-6 rounded-xl shadow-md hover:shadow-xl transform hover:-translate-y-1 transition-all duration-200 active:translate-y-0 active:shadow-md flex items-center justify-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 0111.601 2.566 1 1 0 11-1.885.666A5.002 5.002 0 005.999 7H9a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1zm.008 9.057a1 1 0 011.276.61A5.002 5.002 0 0014.001 13H11a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0v-2.101a7.002 7.002 0 01-11.601-2.566 1 1 0 01.61-1.276z" clip-rule="evenodd" />
+            </svg>
+            Generate Random Prompt
+        </button>
+
+    </div>
+
+    <script>
+        // Array containing 20 structured text prompts
+        const messages = [
+            "<strong>Band Name:</strong> Vision Hackers<br><strong>Tagline:</strong> Building tomorrow today<br><strong>Genre:</strong> Electronic Pop<br><strong>Mood/Vibe:</strong> Futuristic, ambitious, energetic<br><strong>Track Description:</strong> An inspiring anthem about students chasing big dreams through innovation, hackathons, startups, and technology.<br><br><em>Create a poster using my band name.</em>",
+            "<strong>Band Name:</strong> Campus Nomads<br><strong>Tagline:</strong> Every corner, a memory<br><strong>Genre:</strong> Indie Folk<br><strong>Mood/Vibe:</strong> Nostalgic, warm, adventurous<br><strong>Track Description:</strong> A track about exploring campus life, making friendships, attending events, and creating unforgettable memories.<br><br><em>Create a poster using my band name.</em>",
+            "<strong>Band Name:</strong> The Innovators<br><strong>Tagline:</strong> Ideas in motion<br><strong>Genre:</strong> Synth Rock<br><strong>Mood/Vibe:</strong> Creative, inspiring, futuristic<br><strong>Track Description:</strong> A song about students turning ideas into projects, learning new skills, and creating solutions that make a difference.<br><br><em>Create a poster using my band name.</em>",
+            "<strong>Band Name:</strong> Dream Chasers<br><strong>Tagline:</strong> One step closer<br><strong>Genre:</strong> Pop Rock<br><strong>Mood/Vibe:</strong> Motivational, uplifting, emotional<br><strong>Track Description:</strong> An anthem about students working toward their goals, overcoming challenges, and believing in their potential.<br><br><em>Create a poster using my band name.</em>",
+            "<strong>Band Name:</strong> The Night Owls<br><strong>Tagline:</strong> Awake for greatness<br><strong>Genre:</strong> Alternative Rock<br><strong>Mood/Vibe:</strong> Determined, intense, energetic<br><strong>Track Description:</strong> A track about late-night study sessions, project work, exam preparation, and the dedication behind every success.<br><br><em>Create a poster using my band name.</em>",
+            "<strong>Band Name:</strong> Scholarship Squad<br><strong>Tagline:</strong> Earned, not given<br><strong>Genre:</strong> Inspirational Pop<br><strong>Mood/Vibe:</strong> Hopeful, emotional, empowering<br><strong>Track Description:</strong> A song about students striving for academic excellence, financial support, and opportunities to shape their future.<br><br><em>Create a poster using my band name.</em>",
+            "<strong>Band Name:</strong> Startup Syndicate<br><strong>Tagline:</strong> Turning ideas into reality<br><strong>Genre:</strong> Indie Electronic<br><strong>Mood/Vibe:</strong> Innovative, ambitious, energetic<br><strong>Track Description:</strong> An anthem about student entrepreneurs building startups, pitching ideas, taking risks, and learning from failures.<br><br><em>Create a poster using my band name.</em>",
+            "<strong>Band Name:</strong> Code Crusaders<br><strong>Tagline:</strong> Debugging the world<br><strong>Genre:</strong> Synthwave<br><strong>Mood/Vibe:</strong> Focus, rhythmic, electric<br><strong>Track Description:</strong> A fast-paced track capturing the rush of competitive programming, hackathons, and finally getting the code to compile without errors.<br><br><em>Create a poster using my band name.</em>",
+            "<strong>Band Name:</strong> The Global Scholars<br><strong>Tagline:</strong> Borders disappear<br><strong>Genre:</strong> World Music Fusion<br><strong>Mood/Vibe:</strong> Diverse, welcoming, vibrant<br><strong>Track Description:</strong> A beautiful blend of sounds representing international students coming together, sharing cultures, and finding a home away from home.<br><br><em>Create a poster using my band name.</em>",
+            "<strong>Band Name:</strong> Alumni Echoes<br><strong>Tagline:</strong> Leaving a legacy<br><strong>Genre:</strong> Classic Rock<br><strong>Mood/Vibe:</strong> Nostalgic, triumphant, reflective<br><strong>Track Description:</strong> A powerful anthem celebrating graduation, the journey completed, and stepping out into the professional world as proud alumni.<br><br><em>Create a poster using my band name.</em>",
+            "<strong>Band Name:</strong> Coffeehouse Collective<br><strong>Tagline:</strong> Fueling the grind<br><strong>Genre:</strong> Acoustic Lo-Fi<br><strong>Mood/Vibe:</strong> Relaxed, mellow, persistent<br><strong>Track Description:</strong> A smooth, calming track perfect for studying in a busy campus café, fueled by endless cups of coffee and quiet determination.<br><br><em>Create a poster using my band name.</em>",
+            "<strong>Band Name:</strong> The Club Presidents<br><strong>Tagline:</strong> Leading the way<br><strong>Genre:</strong> Upbeat Funk<br><strong>Mood/Vibe:</strong> Confident, groovy, charismatic<br><strong>Track Description:</strong> A lively, energetic song about student leaders organizing massive fests, managing campus clubs, and bringing the student body together.<br><br><em>Create a poster using my band name.</em>",
+            "<strong>Band Name:</strong> The Varsity Crew<br><strong>Tagline:</strong> Leave it on the field<br><strong>Genre:</strong> Stadium Rock<br><strong>Mood/Vibe:</strong> Hype, triumphant, energetic<br><strong>Track Description:</strong> An adrenaline-fueled track about student athletes, the roar of the stadium, and the spirit of collegiate competition.<br><br><em>Create a poster using my band name.</em>",
+            "<strong>Band Name:</strong> Stage Left<br><strong>Tagline:</strong> Where the spotlight hits<br><strong>Genre:</strong> Theatrical Pop<br><strong>Mood/Vibe:</strong> Dramatic, expressive, sweeping<br><strong>Track Description:</strong> A dramatic song about the college drama club, rehearsals, set building, and the magic of opening night.<br><br><em>Create a poster using my band name.</em>",
+            "<strong>Band Name:</strong> The Lab Rats<br><strong>Tagline:</strong> Discover the unknown<br><strong>Genre:</strong> Ambient Electronic<br><strong>Mood/Vibe:</strong> Curious, analytical, atmospheric<br><strong>Track Description:</strong> A mesmerizing tune about endless hours in the science lab, analyzing data, making breakthroughs, and pushing the boundaries of knowledge.<br><br><em>Create a poster using my band name.</em>",
+            "<strong>Band Name:</strong> Frequency 101<br><strong>Tagline:</strong> Your campus, your voice<br><strong>Genre:</strong> Indie Rock<br><strong>Mood/Vibe:</strong> Cool, underground, broadcasting<br><strong>Track Description:</strong> A raw, upbeat track celebrating the campus radio station, late-night DJ sets, and underground college music scenes.<br><br><em>Create a poster using my band name.</em>",
+            "<strong>Band Name:</strong> The Rush Hour<br><strong>Tagline:</strong> Bonds that last<br><strong>Genre:</strong> Dance Pop<br><strong>Mood/Vibe:</strong> Joyful, celebratory, social<br><strong>Track Description:</strong> A fun, danceable song about college parties, campus events, and the lifelong bonds formed during these golden years.<br><br><em>Create a poster using my band name.</em>",
+            "<strong>Band Name:</strong> The Tassel Turners<br><strong>Tagline:</strong> The next chapter begins<br><strong>Genre:</strong> Orchestral Pop<br><strong>Mood/Vibe:</strong> Grand, bittersweet, hopeful<br><strong>Track Description:</strong> A soaring, emotional track capturing the exact moment of walking across the graduation stage, diploma in hand, ready for the world.<br><br><em>Create a poster using my band name.</em>",
+            "<strong>Band Name:</strong> Transit Kings<br><strong>Tagline:</strong> Miles to go<br><strong>Genre:</strong> Lo-Fi Hip Hop<br><strong>Mood/Vibe:</strong> Chill, rhythmic, steady<br><strong>Track Description:</strong> A smooth, rhythmic beat perfect for the long bus or train rides to campus, reflecting the unique grind of commuter students.<br><br><em>Create a poster using my band name.</em>",
+            "<strong>Band Name:</strong> Neural Nets<br><strong>Tagline:</strong> Training the future<br><strong>Genre:</strong> Cyberpunk Synth<br><strong>Mood/Vibe:</strong> Gritty, high-tech, intense<br><strong>Track Description:</strong> A heavily synthesized track about building AI models, machine learning projects, and the fast-paced evolution of campus tech hubs.<br><br><em>Create a poster using my band name.</em>"
+        ];
+
+        function generateRandomMessage() {
+            const displayElement = document.getElementById('messageDisplay');
+            
+            // Generate a random index based on the array length
+            const randomIndex = Math.floor(Math.random() * messages.length);
+            
+            // Remove animation class to reset it
+            displayElement.classList.remove('animate-fade-in');
+            
+            // Trigger reflow to restart animation
+            void displayElement.offsetWidth; 
+            
+            // Update the text using innerHTML to render bold and line break tags safely
+            displayElement.innerHTML = messages[randomIndex];
+            displayElement.classList.add('animate-fade-in');
+        }
+    </script>
+</body>
+</html>
